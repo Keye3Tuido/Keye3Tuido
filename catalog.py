@@ -68,7 +68,7 @@ def render(repos):
     total = sum(counts.values())
     if not total:
         raise ValueError("No public projects returned")
-    lines = ["# Repo Atlas", "",
+    lines = ["# Repo Atlas", "", "[打开网页导航 ↗](https://keye3tuido.github.io/repo-atlas/)", "",
              f"**{OWNER}**　/　{total} 个公开项目　·　{counts.get('已归档', 0)} 个已归档", "",
              "　·　".join(f"[{k} {counts[k]}](#section-{i})" for i, k in enumerate(order)), ""]
     for i, category in enumerate(order):
@@ -102,7 +102,26 @@ def update(previous, current):
     return current.replace("\n---", "\n" + changes + "\n---") if changes else current
 
 
+def website(repos):
+    visible = {name for labels in collect(repos).values() for names in labels.values() for name in names}
+    projects = []
+    for repo in repos:
+        if repo["name"] not in visible or repo["private"] or repo["visibility"] != "public":
+            continue
+        category, label = classify(repo["topics"])
+        projects.append(dict(name=repo["name"], category=category, label=label,
+                             archived=repo["archived"], topics=repo["topics"],
+                             language=repo.get("language"), description=repo.get("description")))
+    projects.sort(key=lambda p: (p["archived"], list(SECTIONS).index(p["category"]),
+                                  p["label"], p["name"].casefold()))
+    data = json.dumps(projects, ensure_ascii=False).replace("<", r"\u003c")
+    return Path(__file__).with_name("atlas.html").read_text(encoding="utf-8").replace("{{DATA}}", data)
+
+
 if __name__ == "__main__":
     path = Path("README.md")
     old = path.read_text(encoding="utf-8") if path.exists() else ""
-    path.write_text(update(old, render(public_repos())), encoding="utf-8")
+    repos = public_repos()
+    path.write_text(update(old, render(repos)), encoding="utf-8")
+    Path("_site").mkdir(exist_ok=True)
+    Path("_site/index.html").write_text(website(repos), encoding="utf-8")

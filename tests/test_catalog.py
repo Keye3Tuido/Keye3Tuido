@@ -1,6 +1,6 @@
 import unittest
 
-from catalog import OWNER, classify, render, update
+from catalog import OWNER, classify, render, update, website
 
 
 def repo(name, archived=False, private=False):
@@ -31,3 +31,11 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(classify(["online-game"])[1], "在线游戏")
         self.assertEqual(classify(["isaac-mod"])[1], "以撒模组")
         self.assertEqual(classify([])[1], "待分类")
+
+    def test_site(self):
+        data = repo("alpha")
+        data["description"] = "</script><script>unsafe()"
+        page = website([repo("zeta", archived=True), data, repo("hidden-space", private=True)])
+        self.assertNotIn("hidden-space", page)
+        self.assertNotIn("</script><script>unsafe()", page)
+        self.assertLess(page.index('"alpha"'), page.index('"zeta"'))

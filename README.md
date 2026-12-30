@@ -1,5 +1,7 @@
 # Repo Atlas
 
+[打开网页导航 ↗](https://keye3tuido.github.io/repo-atlas/)
+
 **Keye3Tuido**　/　67 个公开项目　·　7 个已归档
 
 [AI 与智能体 7](#section-0)　·　[开发工具 5](#section-1)　·　[以撒的结合 37](#section-2)　·　[游戏与互动项目 3](#section-3)　·　[桌面应用 2](#section-4)　·　[Web 与基础服务 3](#section-5)　·　[知识与个人创作 3](#section-6)　·　[已归档 7](#section-7)
