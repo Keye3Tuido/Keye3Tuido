@@ -79,7 +79,7 @@ def render(repos):
                 mark = "　`已归档`" if category == "已归档" else ""
                 lines.append(f"- [{name}](https://github.com/{OWNER}/{name}){mark}")
             lines.append("")
-    lines.extend(["---", "", "本目录每小时按 GitHub Topics 同步，仅列出当前公开的项目，目录仓库自身除外。"
+    lines.extend(["---", "", "本目录按 GitHub Topics 分类，计划于每天北京时间 0、6、12、18 点同步，仅列出当前公开的项目，目录仓库自身除外。"
                   "新公开的仓库会加入，转为私有的仓库会从当前目录移除。历史版本仍保留当时的公开记录。", "",
                   "[查看目录变更](https://github.com/Keye3Tuido/repo-atlas/commits/main/README.md) · [查看同步记录](https://github.com/Keye3Tuido/repo-atlas/actions/workflows/sync.yml) · [分类规则](catalog.py)", ""])
     return "\n".join(lines)
