@@ -1,0 +1,27 @@
+name: Sync public catalog
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: public-catalog
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
+      - name: Refresh public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 catalog.py
+      - name: Publish changed catalog
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name Keye3Tuido
+          git config user.email 128499322+Keye3Tuido@users.noreply.github.com
+          git add README.md
+          git commit -m "文档 同步公开仓库导航" -m "按当前公开仓库的主题与归档状态重新生成 README.md。"
+          git push origin HEAD:main
