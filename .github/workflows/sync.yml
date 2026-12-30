@@ -1,4 +1,4 @@
-name: Sync public catalog
+name: Sync profile README
 on:
   schedule:
     # Beijing time (UTC+8): 00:00, 06:00, 12:00, 18:00
@@ -26,19 +26,3 @@ jobs:
           git add README.md
           git commit -m "文档 同步公开仓库导航" -m "按当前公开仓库的主题与归档状态重新生成 README.md。"
           git push origin HEAD:main
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
-  deploy:
-    needs: refresh
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
-      - id: publish
-        uses: actions/deploy-pages@v4

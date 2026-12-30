@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 OWNER = "Keye3Tuido"
-INDEX = "repo-atlas"
+INDEX = OWNER
 SECTIONS = {
     "AI 与智能体": {
         "agent-workflow": "工作流与规范", "mcp": "MCP 服务",
@@ -48,7 +48,7 @@ def classify(topics):
 def collect(repos):
     groups = {}
     for repo in repos:
-        if repo["visibility"] != "public" or repo["private"] or repo["name"] == INDEX:
+        if repo["visibility"] != "public" or repo["private"] or repo["name"].casefold() == INDEX.casefold():
             continue
         name = repo["name"]
         if repo["html_url"] != f"https://github.com/{OWNER}/{name}":
@@ -68,25 +68,38 @@ def render(repos):
     total = sum(counts.values())
     if not total:
         raise ValueError("No public projects returned")
-    lines = ["# Repo Atlas", "", "[打开网页导航 ↗](https://keye3tuido.github.io/repo-atlas/)", "",
-             f"**{OWNER}**　/　{total} 个公开项目　·　{counts.get('已归档', 0)} 个已归档", "",
-             "　·　".join(f"[{k} {counts[k]}](#section-{i})" for i, k in enumerate(order)), ""]
-    for i, category in enumerate(order):
-        lines.extend([f'<a id="section-{i}"></a>', "", f"## {category}", ""])
+    home = f"https://github.com/{OWNER}/{INDEX}"
+    archived = counts.get("已归档", 0)
+    lines = ["## 公开项目", "",
+             f"**{total}** 个仓库　·　**{total - archived}** 个未归档　·　**{archived}** 个已归档", ""]
+    for category in order:
+        folded = category == "已归档" or counts[category] > 12
+        title = f"{category}　·　{counts[category]}"
+        if folded:
+            lines.extend(["<details>", f"<summary><strong>{title}</strong></summary>", ""])
+        else:
+            lines.extend([f"### {title}", ""])
         for label, names in sorted(groups[category].items()):
-            lines.extend([f"### {label}", ""])
+            links = []
             for name in sorted(names, key=str.casefold):
-                mark = "　`已归档`" if category == "已归档" else ""
-                lines.append(f"- [{name}](https://github.com/{OWNER}/{name}){mark}")
-            lines.append("")
-    lines.extend(["---", "", "本目录按 GitHub Topics 分类，计划于每天北京时间 0、6、12、18 点同步，仅列出当前公开的项目，目录仓库自身除外。"
-                  "新公开的仓库会加入，转为私有的仓库会从当前目录移除。历史版本仍保留当时的公开记录。", "",
-                  "[查看目录变更](https://github.com/Keye3Tuido/repo-atlas/commits/main/README.md) · [查看同步记录](https://github.com/Keye3Tuido/repo-atlas/actions/workflows/sync.yml) · [分类规则](catalog.py)", ""])
+                mark = " `已归档`" if category == "已归档" else ""
+                links.append(f"[{name}](https://github.com/{OWNER}/{name}){mark}")
+            if len(links) > 5:
+                lines.extend([f"**{label}**", ""])
+                lines.extend(f"- {link}" for link in links)
+            else:
+                lines.append(f"- **{label}**　" + " · ".join(links))
+        lines.append("")
+        if folded:
+            lines.extend(["</details>", ""])
+    lines.extend(["---", "", "按 GitHub Topics 分类，每天北京时间 0、6、12、18 点同步公开仓库。", "",
+                  f"[目录变更]({home}/commits/main/README.md) · [同步记录]({home}/actions/workflows/sync.yml)"
+                  f" · [分类规则]({home}/blob/main/catalog.py)", ""])
     return "\n".join(lines)
 
 
 def update(previous, current):
-    pattern = r"^- \[([a-zA-Z0-9_.-]+)\]\("
+    pattern = rf"\[([a-zA-Z0-9_.-]+)\]\(https://github.com/{OWNER}/\1\)"
     before = set(re.findall(pattern, previous, re.MULTILINE))
     after = set(re.findall(pattern, current, re.MULTILINE))
     marker = "### 最近一次收录变化"
@@ -102,26 +115,8 @@ def update(previous, current):
     return current.replace("\n---", "\n" + changes + "\n---") if changes else current
 
 
-def website(repos):
-    visible = {name for labels in collect(repos).values() for names in labels.values() for name in names}
-    projects = []
-    for repo in repos:
-        if repo["name"] not in visible or repo["private"] or repo["visibility"] != "public":
-            continue
-        category, label = classify(repo["topics"])
-        projects.append(dict(name=repo["name"], category=category, label=label,
-                             archived=repo["archived"], topics=repo["topics"],
-                             language=repo.get("language"), description=repo.get("description")))
-    projects.sort(key=lambda p: (p["archived"], list(SECTIONS).index(p["category"]),
-                                  p["label"], p["name"].casefold()))
-    data = json.dumps(projects, ensure_ascii=False).replace("<", r"\u003c")
-    return Path(__file__).with_name("atlas.html").read_text(encoding="utf-8").replace("{{DATA}}", data)
-
-
 if __name__ == "__main__":
     path = Path("README.md")
     old = path.read_text(encoding="utf-8") if path.exists() else ""
     repos = public_repos()
     path.write_text(update(old, render(repos)), encoding="utf-8")
-    Path("_site").mkdir(exist_ok=True)
-    Path("_site/index.html").write_text(website(repos), encoding="utf-8")

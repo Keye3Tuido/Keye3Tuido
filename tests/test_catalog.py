@@ -1,6 +1,6 @@
 import unittest
 
-from catalog import OWNER, classify, render, update, website
+from catalog import OWNER, classify, render, update
 
 
 def repo(name, archived=False, private=False):
@@ -32,10 +32,16 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(classify(["isaac-mod"])[1], "以撒模组")
         self.assertEqual(classify([])[1], "待分类")
 
-    def test_site(self):
-        data = repo("alpha")
-        data["description"] = "</script><script>unsafe()"
-        page = website([repo("zeta", archived=True), data, repo("hidden-space", private=True)])
-        self.assertNotIn("hidden-space", page)
-        self.assertNotIn("</script><script>unsafe()", page)
-        self.assertLess(page.index('"alpha"'), page.index('"zeta"'))
+    def test_profile(self):
+        page = render([repo(OWNER), repo("alpha"), repo("beta")])
+        self.assertNotIn(f"[{OWNER}]", page)
+        self.assertIn("[alpha]", page)
+        self.assertIn("[beta]", page)
+        self.assertNotIn("github.io", page)
+        self.assertIn(f"/{OWNER}/{OWNER}/actions/", page)
+
+    def test_long_group(self):
+        page = render([repo(f"example-{n}") for n in range(13)])
+        self.assertIn("<details>", page)
+        self.assertEqual(page.count("[example-"), 13)
+        self.assertEqual(update(page, page), page)
