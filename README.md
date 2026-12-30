@@ -1,4 +1,4 @@
-## 仓库目录　`67`
+## 仓库目录　`68`
 
 <details>
 <summary><strong>AI 与智能体</strong>　<code>7</code></summary>
@@ -130,11 +130,12 @@
 </details>
 
 <details>
-<summary><strong>知识与个人创作</strong>　<code>3</code></summary>
+<summary><strong>知识与个人创作</strong>　<code>4</code></summary>
 
 **技术文档**
 
 - [CleanArchitectureZHbyGdut_yy](https://github.com/Keye3Tuido/CleanArchitectureZHbyGdut_yy)
+- [docdev](https://github.com/Keye3Tuido/docdev)
 - [K3T_docs](https://github.com/Keye3Tuido/K3T_docs)
 
 **数学实验**
@@ -163,6 +164,10 @@
 - [function-chess-forked](https://github.com/Keye3Tuido/function-chess-forked) `已归档`
 
 </details>
+
+### 最近一次收录变化
+
+- 新增公开项目：docdev
 
 ---
 
