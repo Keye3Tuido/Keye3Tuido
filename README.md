@@ -1,20 +1,44 @@
-## 公开项目
-
-**67** 个仓库　·　**60** 个未归档　·　**7** 个已归档
-
-### AI 与智能体　·　7
-
-- **Agent Skills**　[cloud-compute-skill](https://github.com/Keye3Tuido/cloud-compute-skill) · [mandiff](https://github.com/Keye3Tuido/mandiff) · [skill-fork](https://github.com/Keye3Tuido/skill-fork)
-- **MCP 服务**　[clear-arch-mcp](https://github.com/Keye3Tuido/clear-arch-mcp) · [feishu-assistant-mcp](https://github.com/Keye3Tuido/feishu-assistant-mcp) · [pingcode-workflow-mcp](https://github.com/Keye3Tuido/pingcode-workflow-mcp)
-- **工作流与规范**　[lucid-workflow](https://github.com/Keye3Tuido/lucid-workflow)
-
-### 开发工具　·　5
-
-- **Git 自动化**　[fetch-commit-push](https://github.com/Keye3Tuido/fetch-commit-push) · [gitee-repo-permission](https://github.com/Keye3Tuido/gitee-repo-permission) · [submodule-auto-sync](https://github.com/Keye3Tuido/submodule-auto-sync) · [submodule-auto-sync-runner](https://github.com/Keye3Tuido/submodule-auto-sync-runner)
-- **工程模板**　[K3T_Template_Public](https://github.com/Keye3Tuido/K3T_Template_Public)
+## 仓库目录　`67`
 
 <details>
-<summary><strong>以撒的结合　·　37</strong></summary>
+<summary><strong>AI 与智能体</strong>　<code>7</code></summary>
+
+**Agent Skills**
+
+- [cloud-compute-skill](https://github.com/Keye3Tuido/cloud-compute-skill)
+- [mandiff](https://github.com/Keye3Tuido/mandiff)
+- [skill-fork](https://github.com/Keye3Tuido/skill-fork)
+
+**MCP 服务**
+
+- [clear-arch-mcp](https://github.com/Keye3Tuido/clear-arch-mcp)
+- [feishu-assistant-mcp](https://github.com/Keye3Tuido/feishu-assistant-mcp)
+- [pingcode-workflow-mcp](https://github.com/Keye3Tuido/pingcode-workflow-mcp)
+
+**工作流与规范**
+
+- [lucid-workflow](https://github.com/Keye3Tuido/lucid-workflow)
+
+</details>
+
+<details>
+<summary><strong>开发工具</strong>　<code>5</code></summary>
+
+**Git 自动化**
+
+- [fetch-commit-push](https://github.com/Keye3Tuido/fetch-commit-push)
+- [gitee-repo-permission](https://github.com/Keye3Tuido/gitee-repo-permission)
+- [submodule-auto-sync](https://github.com/Keye3Tuido/submodule-auto-sync)
+- [submodule-auto-sync-runner](https://github.com/Keye3Tuido/submodule-auto-sync-runner)
+
+**工程模板**
+
+- [K3T_Template_Public](https://github.com/Keye3Tuido/K3T_Template_Public)
+
+</details>
+
+<details>
+<summary><strong>以撒的结合</strong>　<code>37</code></summary>
 
 **以撒模组**
 
@@ -50,42 +74,96 @@
 - [upsidedown_3605585214](https://github.com/Keye3Tuido/upsidedown_3605585214)
 - [urnh_3726578912](https://github.com/Keye3Tuido/urnh_3726578912)
 - [wincounter_3508556287](https://github.com/Keye3Tuido/wincounter_3508556287)
-- **研究与参考**　[Boss-Direction-Statistics](https://github.com/Keye3Tuido/Boss-Direction-Statistics) · [isaac-floor-lab](https://github.com/Keye3Tuido/isaac-floor-lab) · [Isaac-Lua](https://github.com/Keye3Tuido/Isaac-Lua) · [Isaac-References](https://github.com/Keye3Tuido/Isaac-References) · [Isaac-Tests-Mods](https://github.com/Keye3Tuido/Isaac-Tests-Mods)
+
+**研究与参考**
+
+- [Boss-Direction-Statistics](https://github.com/Keye3Tuido/Boss-Direction-Statistics)
+- [isaac-floor-lab](https://github.com/Keye3Tuido/isaac-floor-lab)
+- [Isaac-Lua](https://github.com/Keye3Tuido/Isaac-Lua)
+- [Isaac-References](https://github.com/Keye3Tuido/Isaac-References)
+- [Isaac-Tests-Mods](https://github.com/Keye3Tuido/Isaac-Tests-Mods)
 
 </details>
 
-### 游戏与互动项目　·　3
+<details>
+<summary><strong>游戏与互动项目</strong>　<code>3</code></summary>
 
-- **在线游戏**　[morse](https://github.com/Keye3Tuido/morse) · [txdd](https://github.com/Keye3Tuido/txdd)
-- **扫雷系列**　[EZMS](https://github.com/Keye3Tuido/EZMS)
+**在线游戏**
 
-### 桌面应用　·　2
+- [morse](https://github.com/Keye3Tuido/morse)
+- [txdd](https://github.com/Keye3Tuido/txdd)
 
-- **系统工具**　[DeviceMirror](https://github.com/Keye3Tuido/DeviceMirror)
-- **语音输入**　[yuliu](https://github.com/Keye3Tuido/yuliu)
+**扫雷系列**
 
-### Web 与基础服务　·　3
+- [EZMS](https://github.com/Keye3Tuido/EZMS)
 
-- **数据存储**　[K3T_DataStore](https://github.com/Keye3Tuido/K3T_DataStore)
-- **文件工具**　[ChunkDepot](https://github.com/Keye3Tuido/ChunkDepot)
-- **网络服务**　[url-redirect](https://github.com/Keye3Tuido/url-redirect)
-
-### 知识与个人创作　·　3
-
-- **技术文档**　[CleanArchitectureZHbyGdut_yy](https://github.com/Keye3Tuido/CleanArchitectureZHbyGdut_yy) · [K3T_docs](https://github.com/Keye3Tuido/K3T_docs)
-- **数学实验**　[How2TrainUrFx](https://github.com/Keye3Tuido/How2TrainUrFx)
+</details>
 
 <details>
-<summary><strong>已归档　·　7</strong></summary>
+<summary><strong>桌面应用</strong>　<code>2</code></summary>
 
-- **AI 与智能体 / 工作流与规范**　[agent-doc-system](https://github.com/Keye3Tuido/agent-doc-system) `已归档` · [clear-expression](https://github.com/Keye3Tuido/clear-expression) `已归档` · [think-then-verify](https://github.com/Keye3Tuido/think-then-verify) `已归档`
-- **AI 与智能体 / 智能体应用**　[dsh-launcher](https://github.com/Keye3Tuido/dsh-launcher) `已归档`
-- **游戏与互动项目 / 函数棋系列**　[fnchess-peer-server](https://github.com/Keye3Tuido/fnchess-peer-server) `已归档` · [fnchess_by_shaihai](https://github.com/Keye3Tuido/fnchess_by_shaihai) `已归档` · [function-chess-forked](https://github.com/Keye3Tuido/function-chess-forked) `已归档`
+**系统工具**
+
+- [DeviceMirror](https://github.com/Keye3Tuido/DeviceMirror)
+
+**语音输入**
+
+- [yuliu](https://github.com/Keye3Tuido/yuliu)
+
+</details>
+
+<details>
+<summary><strong>Web 与基础服务</strong>　<code>3</code></summary>
+
+**数据存储**
+
+- [K3T_DataStore](https://github.com/Keye3Tuido/K3T_DataStore)
+
+**文件工具**
+
+- [ChunkDepot](https://github.com/Keye3Tuido/ChunkDepot)
+
+**网络服务**
+
+- [url-redirect](https://github.com/Keye3Tuido/url-redirect)
+
+</details>
+
+<details>
+<summary><strong>知识与个人创作</strong>　<code>3</code></summary>
+
+**技术文档**
+
+- [CleanArchitectureZHbyGdut_yy](https://github.com/Keye3Tuido/CleanArchitectureZHbyGdut_yy)
+- [K3T_docs](https://github.com/Keye3Tuido/K3T_docs)
+
+**数学实验**
+
+- [How2TrainUrFx](https://github.com/Keye3Tuido/How2TrainUrFx)
+
+</details>
+
+<details>
+<summary>📦 <strong>已归档</strong>　<code>7</code></summary>
+
+**AI 与智能体 / 工作流与规范**
+
+- [agent-doc-system](https://github.com/Keye3Tuido/agent-doc-system) `已归档`
+- [clear-expression](https://github.com/Keye3Tuido/clear-expression) `已归档`
+- [think-then-verify](https://github.com/Keye3Tuido/think-then-verify) `已归档`
+
+**AI 与智能体 / 智能体应用**
+
+- [dsh-launcher](https://github.com/Keye3Tuido/dsh-launcher) `已归档`
+
+**游戏与互动项目 / 函数棋系列**
+
+- [fnchess-peer-server](https://github.com/Keye3Tuido/fnchess-peer-server) `已归档`
+- [fnchess_by_shaihai](https://github.com/Keye3Tuido/fnchess_by_shaihai) `已归档`
+- [function-chess-forked](https://github.com/Keye3Tuido/function-chess-forked) `已归档`
 
 </details>
 
 ---
 
-按 GitHub Topics 分类，每天北京时间 0、6、12、18 点同步公开仓库。
-
-[目录变更](https://github.com/Keye3Tuido/Keye3Tuido/commits/main/README.md) · [同步记录](https://github.com/Keye3Tuido/Keye3Tuido/actions/workflows/sync.yml) · [分类规则](https://github.com/Keye3Tuido/Keye3Tuido/blob/main/catalog.py)
+[同步记录](https://github.com/Keye3Tuido/Keye3Tuido/actions/workflows/sync.yml) · [目录变更](https://github.com/Keye3Tuido/Keye3Tuido/commits/main/README.md) · [分类规则](https://github.com/Keye3Tuido/Keye3Tuido/blob/main/catalog.py)

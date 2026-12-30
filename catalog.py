@@ -69,32 +69,20 @@ def render(repos):
     if not total:
         raise ValueError("No public projects returned")
     home = f"https://github.com/{OWNER}/{INDEX}"
-    archived = counts.get("已归档", 0)
-    lines = ["## 公开项目", "",
-             f"**{total}** 个仓库　·　**{total - archived}** 个未归档　·　**{archived}** 个已归档", ""]
+    lines = [f"## 仓库目录　`{total}`", ""]
     for category in order:
-        folded = category == "已归档" or counts[category] > 12
-        title = f"{category}　·　{counts[category]}"
-        if folded:
-            lines.extend(["<details>", f"<summary><strong>{title}</strong></summary>", ""])
-        else:
-            lines.extend([f"### {title}", ""])
+        icon = "📦 " if category == "已归档" else ""
+        lines.extend(["<details>", f"<summary>{icon}<strong>{category}</strong>"
+                      f"　<code>{counts[category]}</code></summary>", ""])
         for label, names in sorted(groups[category].items()):
-            links = []
+            lines.extend([f"**{label}**", ""])
             for name in sorted(names, key=str.casefold):
                 mark = " `已归档`" if category == "已归档" else ""
-                links.append(f"[{name}](https://github.com/{OWNER}/{name}){mark}")
-            if len(links) > 5:
-                lines.extend([f"**{label}**", ""])
-                lines.extend(f"- {link}" for link in links)
-            else:
-                lines.append(f"- **{label}**　" + " · ".join(links))
-        lines.append("")
-        if folded:
-            lines.extend(["</details>", ""])
-    lines.extend(["---", "", "按 GitHub Topics 分类，每天北京时间 0、6、12、18 点同步公开仓库。", "",
-                  f"[目录变更]({home}/commits/main/README.md) · [同步记录]({home}/actions/workflows/sync.yml)"
-                  f" · [分类规则]({home}/blob/main/catalog.py)", ""])
+                lines.append(f"- [{name}](https://github.com/{OWNER}/{name}){mark}")
+            lines.append("")
+        lines.extend(["</details>", ""])
+    lines.extend(["---", "", f"[同步记录]({home}/actions/workflows/sync.yml) · "
+                  f"[目录变更]({home}/commits/main/README.md) · [分类规则]({home}/blob/main/catalog.py)", ""])
     return "\n".join(lines)
 
 

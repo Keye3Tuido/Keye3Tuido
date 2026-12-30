@@ -45,3 +45,13 @@ class CatalogTest(unittest.TestCase):
         self.assertIn("<details>", page)
         self.assertEqual(page.count("[example-"), 13)
         self.assertEqual(update(page, page), page)
+
+    def test_compact_directory(self):
+        page = render([repo("base"), repo("yuliu"), repo("older", archived=True)])
+        self.assertTrue(page.startswith("## 仓库目录　`3`"))
+        self.assertNotIn("精选项目", page)
+        self.assertNotIn("![", page)
+        self.assertEqual(page.count("[yuliu]"), 1)
+        self.assertEqual(page.count("📦"), 1)
+        self.assertEqual(page.count("<details>"), 2)
+        self.assertEqual(page.count("<details>"), page.count("</details>"))
