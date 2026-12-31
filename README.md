@@ -1,4 +1,4 @@
-## 仓库目录　`68`
+## 仓库目录　`69`
 
 <details>
 <summary><strong>AI 与智能体</strong>　<code>7</code></summary>
@@ -145,6 +145,15 @@
 </details>
 
 <details>
+<summary><strong>其他</strong>　<code>1</code></summary>
+
+**待分类**
+
+- [personal-git](https://github.com/Keye3Tuido/personal-git)
+
+</details>
+
+<details>
 <summary>📦 <strong>已归档</strong>　<code>7</code></summary>
 
 **AI 与智能体 / 工作流与规范**
@@ -167,7 +176,7 @@
 
 ### 最近一次收录变化
 
-- 新增公开项目：docdev
+- 新增公开项目：personal-git
 
 ---
 
