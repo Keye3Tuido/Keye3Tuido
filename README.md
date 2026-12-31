@@ -1,7 +1,7 @@
 ## 仓库目录　`69`
 
 <details>
-<summary><strong>AI 与智能体</strong>　<code>7</code></summary>
+<summary><strong>AI 与智能体</strong>　<code>8</code></summary>
 
 **Agent Skills**
 
@@ -18,6 +18,7 @@
 **工作流与规范**
 
 - [lucid-workflow](https://github.com/Keye3Tuido/lucid-workflow)
+- [personal-git](https://github.com/Keye3Tuido/personal-git)
 
 </details>
 
@@ -141,15 +142,6 @@
 **数学实验**
 
 - [How2TrainUrFx](https://github.com/Keye3Tuido/How2TrainUrFx)
-
-</details>
-
-<details>
-<summary><strong>其他</strong>　<code>1</code></summary>
-
-**待分类**
-
-- [personal-git](https://github.com/Keye3Tuido/personal-git)
 
 </details>
 
